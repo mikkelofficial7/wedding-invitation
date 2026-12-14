@@ -1109,6 +1109,7 @@ async function init() {
     state.guest = resolveGuestName();
     renderAll();
     state.rendered = true;
+    $('#coverContent').classList.remove('is-loading');
     const button = $('#openInvitation');
     button.disabled = false;
     button.textContent = 'Buka Undangan';

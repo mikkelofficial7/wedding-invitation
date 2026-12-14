@@ -291,6 +291,25 @@ p {
   animation-delay: 0.32s;
 }
 
+.cover__loading {
+  display: none;
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.cover__content.is-loading > *:not(.cover__loading) {
+  display: none;
+}
+
+.cover__content.is-loading .cover__loading {
+  display: block;
+}
+
 .cover__eyebrow {
   display: flex;
   align-items: center;
