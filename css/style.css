@@ -1083,7 +1083,7 @@ p {
 
 .gift-card__number {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
   font-size: 1.5rem;
   letter-spacing: 0.08em;
   font-variant-numeric: tabular-nums;
@@ -1144,7 +1144,7 @@ p {
 }
 
 .gift-address__phone {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--sans);
 }
 
 .gift-address .copy-btn {
