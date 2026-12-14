@@ -1,0 +1,28 @@
+{
+  "backgroundMusic": [
+    {
+      "id": 1,
+      "audioUrl": "data/sound/i-love-you-baby.mp3",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "id": 2,
+      "audioUrl": "data/sound/you-are-still-the-one.mp3",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "id": 3,
+      "audioUrl": "data/sound/i-think-they-call-this-love.mp3",
+      "autoplay": true,
+      "loop": true
+    },
+    {
+      "id": 4,
+      "audioUrl": "data/sound/until-i-found-you.mp3",
+      "autoplay": true,
+      "loop": true
+    }
+  ]
+}

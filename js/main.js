@@ -5,7 +5,8 @@ const DATA_URLS = {
   bride: 'data/bride.json',
   groom: 'data/grooms.json',
   wish: '/api/wishes',
-  theme: 'data/theme.json'
+  theme: 'data/theme.json',
+  music: 'data/music.json'
 };
 
 const TZ = 'Asia/Jakarta';
@@ -15,6 +16,7 @@ const state = {
   bride: null,
   groom: null,
   theme: null,
+  musicLibrary: null,
   guest: 'Tamu Undangan',
   groomName: '',
   brideName: '',
@@ -207,7 +209,13 @@ function renderAll() {
   renderRsvp();
   renderFooter();
   syncDockLinks();
-  state.music = setupMusic(data.media);
+  state.music = setupMusic(resolveActiveMusic());
+}
+
+function resolveActiveMusic() {
+  const musicId = Number(state.data.musicBackgroundId) || 1;
+  const musicList = Array.isArray(state.musicLibrary?.backgroundMusic) ? state.musicLibrary.backgroundMusic : [];
+  return musicList.find((item) => Number(item?.id) === musicId) || null;
 }
 
 function syncDockLinks() {
@@ -854,8 +862,7 @@ function renderFooter() {
   }
 }
 
-function setupMusic(media) {
-  const info = media?.backgroundMusic;
+function setupMusic(info) {
   const audio = $('#audio');
   const button = $('#musicToggle');
   if (!info || !audio || !button) return null;
@@ -1084,19 +1091,21 @@ function showLoadError(error) {
 async function init() {
   bindStaticEvents();
   try {
-    const [both, bride, groom, wishData, theme] = await Promise.all([
+    const [both, bride, groom, wishData, theme, musicLibrary] = await Promise.all([
       loadJson(DATA_URLS.both),
       loadJson(DATA_URLS.bride),
       loadJson(DATA_URLS.groom),
       loadJson(DATA_URLS.wish).catch(() => null),
-      loadJson(DATA_URLS.theme).catch(() => null)
+      loadJson(DATA_URLS.theme).catch(() => null),
+      loadJson(DATA_URLS.music).catch(() => null)
     ]);
     state.data = both;
     state.bride = bride;
+    state.musicLibrary = musicLibrary;
     state.groom = groom;
     state.theme = theme;
     state.wishes = parseWishes(wishData);
-    state.wishesEnabled = wishData?.guestWishes?.enabled !== false;
+    state.wishesEnabled = both?.guestWishes?.enabled !== false;
     state.guest = resolveGuestName();
     renderAll();
     state.rendered = true;

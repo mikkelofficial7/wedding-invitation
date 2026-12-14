@@ -43,15 +43,19 @@ Contains shared wedding configuration and event data:
 | Key | Type | Description |
 | :--- | :--- | :--- |
 | `couple` | `Object` | Wedding hashtag (`#KevinClarissaForeverAsOne`). |
-| `dressCodeId` | `Number` | Active theme ID referencing an item in the `dressCode` array (currently `2`). |
-| `dressCode` | `Array<Object>` | Library of 10 color palettes, each with `id`, `theme`, `description`, and 4 hex codes (`colorPalette`). |
+| `dressCodeId` | `Number` | Active theme ID referencing an item in `theme.json`'s `dressCode` array (currently `2`). |
+| `musicBackgroundId` | `Number` | Active track ID referencing an item in `music.json`'s `backgroundMusic` array (currently `1`). |
 | `guestParameter` | `Object` | URL query parameter configuration (`queryParamKey`: `"to"`) and fallback guest name (`"Tamu Undangan"`). |
 | `openingQuote` | `Object` | Opening scripture/quote `text` and `source` (`Matius 19:6`). |
 | `loveStory` | `Array<Object>` | Chronological relationship milestones with `phase`, `year` (`MM - YYYY`), `title`, and `story`. |
 | `events` | `Object` | `timezone` (`WIB`/`WITA`/`WIT`) and `sessions` (`akad`, `resepsi`, `adat`) with dates, times, venue addresses, Google Maps links, and `latitude`/`longitude` coordinates. |
 | `digitalGift` | `Object` | Bank/e-wallet transfer accounts (`accounts`) and optional `physicalGiftAddress` delivery details. |
-| `media` | `Object` | `photoGallery` array and `backgroundMusic` settings (`title`, `artist`, `audioUrl`, `autoplay`, `loop`). |
+| `media` | `Object` | `photoGallery` array. |
+| `guestWishes` | `Object` | `enabled` toggle — when `false`, the RSVP wish form still renders but its submit button stays disabled. |
 | `rsvpAndWishes` | `Object` | RSVP form toggle, deadline, max guest limit, and attendance options. |
+
+### 3. `music.json`
+Library of background music tracks, each with `id`, `audioUrl`, `autoplay`, and `loop`. Set `both.json`'s `musicBackgroundId` to the `id` of the track that should play.
 
 ---
 

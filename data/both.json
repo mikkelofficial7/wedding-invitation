@@ -3,6 +3,7 @@
     "hashtag": "#KevinClarissaForeverAsOne"
   },
   "dressCodeId": 2,
+  "musicBackgroundId": 1,
   "guestParameter": {
     "queryParamKey": "to",
     "defaultGuestName": "Tamu Undangan"
@@ -132,12 +133,10 @@
         "url": "data/asset-gallery/3.jpeg",
         "caption": "Prewedding Session 3"
       }
-    ],
-    "backgroundMusic": {
-      "audioUrl": "data/sound/i-think-they-call-this-love.mp3",
-      "autoplay": true,
-      "loop": true
-    }
+    ]
+  },
+  "guestWishes": {
+    "enabled": false
   },
   "rsvpAndWishes": {
     "rsvp": {
