@@ -1,15 +1,5 @@
 {
   "guestWishes": {
-    "enabled": true,
-    "initialWishes": [
-      {
-        "id": 0,
-        "guestName": "<nama tamu>",
-        "attendance": "<hadir/tidak hadir/masih ragu>",
-        "numberOfAttendance": "<jumlah orang>",
-        "message": "<pesan untuk mempelai>",
-        "createdAt": "<format dd-mm-yyyy hh:ii:ss>"
-      }
-    ]
+    "enabled": false
   }
 }

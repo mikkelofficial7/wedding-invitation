@@ -21,6 +21,7 @@ const state = {
   coupleLabel: '',
   gallery: [],
   wishes: [],
+  wishesEnabled: true,
   attendanceOptions: [],
   music: null,
   rendered: false,
@@ -649,7 +650,7 @@ function renderRsvp() {
         <textarea id="rsvpMessage" name="message" rows="4" required maxlength="500" placeholder="Tulis ucapan dan doa terbaik..."></textarea>
         <span class="field__hint"><span id="messageCount">0</span>/500</span>
       </div>
-      <button class="btn btn--solid" type="submit">Kirim Ucapan</button>
+      <button class="btn btn--solid" type="submit"${state.wishesEnabled ? '' : ' disabled'}>Kirim Ucapan</button>
       <p class="rsvp__note" id="rsvpDeadline"></p>
     </form>`;
 
@@ -663,7 +664,9 @@ function renderRsvp() {
   nameInput.value = state.guest;
 
   if (deadlineEl) {
-    if (deadline) {
+    if (!state.wishesEnabled) {
+      deadlineEl.textContent = 'Pengiriman ucapan saat ini ditutup.';
+    } else if (deadline) {
       const deadlineDate = parseDate(deadline);
       const closed = !Number.isNaN(deadlineDate.getTime()) && Date.now() > deadlineDate.getTime() + 86399999;
       deadlineEl.textContent = closed
@@ -683,6 +686,10 @@ function renderRsvp() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    if (!state.wishesEnabled) {
+      toast('Pengiriman ucapan saat ini ditutup.', true);
+      return;
+    }
     if (!form.checkValidity()) {
       form.reportValidity();
       return;
@@ -1089,6 +1096,7 @@ async function init() {
     state.groom = groom;
     state.theme = theme;
     state.wishes = parseWishes(wishData);
+    state.wishesEnabled = wishData?.guestWishes?.enabled !== false;
     state.guest = resolveGuestName();
     renderAll();
     state.rendered = true;
