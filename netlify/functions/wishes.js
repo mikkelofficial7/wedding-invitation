@@ -1,22 +1,27 @@
 'use strict';
 
-const UPSTASH_URL = process.env.UPSTASH_REDIS_REST_URL;
-const UPSTASH_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN;
-const WISHES_KEY = 'wedding:wishes';
-const COUNTER_KEY = 'wedding:wishes:next_id';
+const SUPABASE_URL = process.env.SUPABASE_URL || 'https://vxncliffskprhyppkcbp.supabase.co';
+const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_el2Y6fcySomwOk34Rb12Yg_yxoPg-Yd';
+const TABLE = 'visitor_wishes';
 
-async function redis(command) {
-  const response = await fetch(UPSTASH_URL, {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${UPSTASH_TOKEN}`,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(command)
-  });
-  const data = await response.json();
-  if (data.error) throw new Error(data.error);
-  return data.result;
+function supabaseHeaders(extra = {}) {
+  return {
+    apikey: SUPABASE_ANON_KEY,
+    Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+    'Content-Type': 'application/json',
+    ...extra
+  };
+}
+
+function rowToWish(row) {
+  return {
+    id: row.id,
+    guestName: row.guest_name,
+    attendance: row.guest_attendance_status,
+    numberOfAttendance: row.guest_attendance_number,
+    message: row.guest_message,
+    createdAt: row.created_at
+  };
 }
 
 function cleanWish(payload) {
@@ -37,21 +42,6 @@ function cleanWish(payload) {
   return { guestName, attendance, guests, message };
 }
 
-function formatTimestamp() {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: 'Asia/Jakarta',
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false
-  }).formatToParts(new Date());
-  const get = (type) => parts.find((part) => part.type === type)?.value ?? '00';
-  return `${get('day')}-${get('month')}-${get('year')} ${get('hour')}:${get('minute')}:${get('second')}`;
-}
-
 function respond(statusCode, body) {
   return {
     statusCode,
@@ -61,14 +51,20 @@ function respond(statusCode, body) {
 }
 
 exports.handler = async (event) => {
-  if (!UPSTASH_URL || !UPSTASH_TOKEN) {
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
     return respond(500, { error: 'Konfigurasi server belum lengkap.' });
   }
 
+  const endpoint = `${SUPABASE_URL}/rest/v1/${TABLE}`;
+
   if (event.httpMethod === 'GET') {
     try {
-      const raw = await redis(['LRANGE', WISHES_KEY, '0', '-1']);
-      const wishes = (raw || []).map((item) => JSON.parse(item));
+      const response = await fetch(`${endpoint}?select=*&order=id.desc`, {
+        headers: supabaseHeaders()
+      });
+      if (!response.ok) throw new Error(`Supabase GET gagal (${response.status}).`);
+      const rows = await response.json();
+      const wishes = (Array.isArray(rows) ? rows : []).map(rowToWish);
       return respond(200, { guestWishes: { enabled: true, initialWishes: wishes } });
     } catch (error) {
       return respond(500, { error: 'Gagal membaca data ucapan.' });
@@ -91,17 +87,23 @@ exports.handler = async (event) => {
     }
 
     try {
-      const id = await redis(['INCR', COUNTER_KEY]);
-      const wish = {
-        id,
-        guestName: wishInput.guestName,
-        attendance: wishInput.attendance,
-        numberOfAttendance: wishInput.guests,
-        message: wishInput.message,
-        createdAt: formatTimestamp()
-      };
-      await redis(['RPUSH', WISHES_KEY, JSON.stringify(wish)]);
-      return respond(201, { wish });
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: supabaseHeaders({ Prefer: 'return=representation' }),
+        body: JSON.stringify([
+          {
+            guest_name: wishInput.guestName,
+            guest_attendance_status: wishInput.attendance,
+            guest_attendance_number: wishInput.guests,
+            guest_message: wishInput.message
+          }
+        ])
+      });
+      if (!response.ok) throw new Error(`Supabase POST gagal (${response.status}).`);
+      const rows = await response.json();
+      const row = Array.isArray(rows) ? rows[0] : null;
+      if (!row) throw new Error('Supabase tidak mengembalikan data.');
+      return respond(201, { wish: rowToWish(row) });
     } catch (error) {
       return respond(500, { error: 'Gagal menyimpan ucapan.' });
     }
