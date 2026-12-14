@@ -1,0 +1,154 @@
+{
+  "couple": {
+    "hashtag": "#KevinClarissaForeverAsOne"
+  },
+  "dressCodeId": 2,
+  "guestParameter": {
+    "queryParamKey": "to",
+    "defaultGuestName": "Tamu Undangan"
+  },
+  "openingQuote": {
+    "text": "Demikianlah mereka bukan lagi dua, melainkan satu. Karena itu, apa yang telah dipersatukan Allah, tidak boleh diceraikan manusia.",
+    "source": "Matius 19:6"
+  },
+  "loveStory": [
+    {
+      "phase": "Pertemuan Pertama",
+      "year": "03 - 2021",
+      "title": "Awal Perkenalan",
+      "story": "Pertama kali bertemu dalam sebuah kegiatan komunitas di Jakarta dan mulai saling mengenal dengan akrab."
+    },
+    {
+      "phase": "Menjalin Hubungan",
+      "year": "08 - 2022",
+      "title": "Komitmen Bersama",
+      "story": "Memutuskan untuk menjalin hubungan yang lebih serius serta saling menguatkan dalam setiap langkah."
+    },
+    {
+      "phase": "Lamaran",
+      "year": "05 - 2025",
+      "title": "Penyatuan Niat & Lamaran",
+      "story": "Kedua keluarga besar bertemu secara resmi untuk menyatukan niat baik dan restu menuju jenjang pernikahan."
+    }
+  ],
+  "events": {
+    "timezone": "WIB",
+    "sessions": [
+      {
+        "id": "akad",
+        "name": "Pemberkatan Nikah",
+        "day": "Sabtu",
+        "date": "19-12-2026",
+        "startTime": "08:00",
+        "endTime": "10:00",
+        "venue": {
+          "name": "GKI Kebayoran Baru",
+          "fullAddress": "Jl. Panglima Polim I No.116, Melawai, Kec. Kby. Baru, Kota Jakarta Selatan, DKI Jakarta 12130",
+          "googleMapsUrl": "https://maps.google.com/?q=-6.2435,106.7988",
+          "coordinates": {
+            "latitude": -6.2435,
+            "longitude": 106.7988
+          }
+        }
+      },
+      {
+        "id": "resepsi",
+        "name": "Resepsi Pernikahan",
+        "day": "Sabtu",
+        "date": "19-12-2026",
+        "startTime": "11:00",
+        "endTime": "14:00",
+        "venue": {
+          "name": "Balai Kartini - Raflesia Grand Ballroom",
+          "fullAddress": "Jl. Gatot Subroto Kav. 37, Kuningan Tim., Kecamatan Setiabudi, Kota Jakarta Selatan, DKI Jakarta 12950",
+          "googleMapsUrl": "https://maps.google.com/?q=-6.2349,106.8271",
+          "coordinates": {
+            "latitude": -6.2349,
+            "longitude": 106.8271
+          }
+        }
+      },
+      {
+        "id": "adat",
+        "name": "Acara Adat / Tea Pai",
+        "day": "Minggu",
+        "date": "20-12-2026",
+        "startTime": "10:00",
+        "endTime": "13:00",
+        "venue": {
+          "name": "Gedung Sasana Kriya TMII",
+          "fullAddress": "Jl. Raya Taman Mini, Ceger, Kec. Cipayung, Kota Jakarta Timur, DKI Jakarta 13560",
+          "googleMapsUrl": "https://maps.google.com/?q=-6.3024,106.8952",
+          "coordinates": {
+            "latitude": -6.3024,
+            "longitude": 106.8952
+          }
+        }
+      }
+    ]
+  },
+  "digitalGift": {
+    "accounts": [
+      {
+        "type": "bank",
+        "provider": "BCA",
+        "accountNumber": "1234567890",
+        "accountHolder": "Kevin Jonathan Tanuwijaya"
+      },
+      {
+        "type": "bank",
+        "provider": "Mandiri",
+        "accountNumber": "0987654321123",
+        "accountHolder": "Clarissa Angelica Susanto"
+      },
+      {
+        "type": "ewallet",
+        "provider": "GoPay",
+        "accountNumber": "081234567890",
+        "accountHolder": "Clarissa Angelica Susanto"
+      }
+    ],
+    "physicalGiftAddress": {
+      "enabled": false,
+      "recipientName": "Kevin Jonathan Tanuwijaya & Clarissa Angelica Susanto",
+      "phoneNumber": "081234567890",
+      "fullAddress": "Jl. Melati Indah No. 12, Setiabudi, Jakarta Selatan, DKI Jakarta 12910"
+    }
+  },
+  "media": {
+    "photoGallery": [
+      {
+        "id": 1,
+        "url": "data/asset-gallery/1.jpeg",
+        "caption": "Prewedding Session 1"
+      },
+      {
+        "id": 2,
+        "url": "data/asset-gallery/2.jpeg",
+        "caption": "Prewedding Session 2"
+      },
+      {
+        "id": 3,
+        "url": "data/asset-gallery/3.jpeg",
+        "caption": "Prewedding Session 3"
+      }
+    ],
+    "backgroundMusic": {
+      "audioUrl": "https://example.com/audio/backsound.mp3",
+      "autoplay": true,
+      "loop": true
+    }
+  },
+  "rsvpAndWishes": {
+    "rsvp": {
+      "enabled": true,
+      "deadline": "12-12-2026",
+      "maxGuestsPerInvitation": 50,
+      "attendanceOptions": [
+        "Hadir",
+        "Tidak Hadir",
+        "Masih Ragu"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "role": "groom",
+  "fullNameWithTitle": "Kevin Jonathan Tanuwijaya, S.Kom.",
+  "nickname": "Kevin",
+  "birthOrder": {
+    "orderNumber": 1,
+    "label": "Putra Pertama"
+  },
+  "profilePhoto": {
+    "url": "data/asset-bride-groom/groom.jpeg",
+    "alt": "Foto Mempelai Pria - Kevin Jonathan Tanuwijaya"
+  },
+  "parents": {
+    "introPhrase": "Putra pertama dari pasangan",
+    "father": {
+      "fullNameWithTitle": "Ir. Hendra Tanuwijaya",
+      "isDeceased": false,
+      "deceasedPrefix": ""
+    },
+    "mother": {
+      "fullNameWithTitle": "Mei Lin Wijaya, S.E.",
+      "isDeceased": false,
+      "deceasedPrefix": ""
+    }
+  }
+}

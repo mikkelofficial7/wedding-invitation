@@ -1,0 +1,114 @@
+{
+  "dressCode": [
+    {
+      "id": 1,
+      "theme": "Earth Tone & Pastel",
+      "description": "Mohon mengenakan pakaian formal bernuansa krem, sage green, atau cokelat muda.",
+      "colorPalette": [
+        "#D8C3A5",
+        "#A3B18A",
+        "#EAE7DC",
+        "#8E8D8A"
+      ]
+    },
+    {
+      "id": 2,
+      "theme": "Modern Oriental / Chinese Traditional",
+      "description": "Mohon mengenakan busana formal bernuansa merah maroon, emas champagne, merah bata, atau krem gading.",
+      "colorPalette": [
+        "#8B1E24",
+        "#D4AF37",
+        "#C84B31",
+        "#F5EFE6"
+      ]
+    },
+    {
+      "id": 3,
+      "theme": "Classic Monochrome & Noir",
+      "description": "Mohon mengenakan busana formal hitam, putih gading, abu-abu arang, atau perak lembut.",
+      "colorPalette": [
+        "#1C1C1E",
+        "#F8F9FA",
+        "#4A4E54",
+        "#C7CCD1"
+      ]
+    },
+    {
+      "id": 4,
+      "theme": "Garden Botanical & Emerald",
+      "description": "Mohon mengenakan busana bernuansa hijau zamrud, daun zaitun, putih bersih, atau krem hangat.",
+      "colorPalette": [
+        "#1B4332",
+        "#52796F",
+        "#F4F7F5",
+        "#E6DEC8"
+      ]
+    },
+    {
+      "id": 5,
+      "theme": "Royal Navy & Gold",
+      "description": "Mohon mengenakan busana resmi biru dongker, emas metalik, biru tua lembut, atau putih mutiara.",
+      "colorPalette": [
+        "#102542",
+        "#C5A059",
+        "#3A5A8C",
+        "#F6F5F0"
+      ]
+    },
+    {
+      "id": 6,
+      "theme": "Sunset Terracotta & Warm Amber",
+      "description": "Mohon mengenakan busana bernuansa terakota, oranye senja, kuning keemasan hangat, atau krem pasir.",
+      "colorPalette": [
+        "#B85042",
+        "#E07A5F",
+        "#E9C46A",
+        "#F4EFE6"
+      ]
+    },
+    {
+      "id": 7,
+      "theme": "Lavender Mist & Lilac",
+      "description": "Mohon mengenakan busana bernuansa ungu lavender, lilac lembut, abu-abu keperakan, atau putih susu.",
+      "colorPalette": [
+        "#9D8189",
+        "#C8B6FF",
+        "#D8E2DC",
+        "#F8F7FF"
+      ]
+    },
+    {
+      "id": 8,
+      "theme": "Coastal Breeze & Dusty Blue",
+      "description": "Mohon mengenakan busana bernuansa biru laut lembut, biru keabuan, pasir pantai, atau putih bersih.",
+      "colorPalette": [
+        "#6B9AC4",
+        "#97B1C4",
+        "#EDE6D6",
+        "#F9FBFD"
+      ]
+    },
+    {
+      "id": 9,
+      "theme": "Burgundy Wine & Blush Rose",
+      "description": "Mohon mengenakan busana bernuansa merah anggur, mawar pucat, abu-abu mawar, atau krem lembut.",
+      "colorPalette": [
+        "#5E1924",
+        "#E5B3BB",
+        "#9A8C98",
+        "#F7ECEF"
+      ]
+    },
+    {
+      "id": 10,
+      "theme": "Minimalist Sand & Espresso",
+      "description": "Mohon mengenakan busana minimalis bernuansa cokelat espresso, krem gandum, latte, atau putih tulang.",
+      "colorPalette": [
+        "#4A3525",
+        "#C2A878",
+        "#D9C7B2",
+        "#F7F4EF"
+      ]
+    }
+  ]
+}

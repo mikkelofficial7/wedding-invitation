@@ -1,0 +1,26 @@
+{
+  "role": "bride",
+  "fullNameWithTitle": "Clarissa Angelica Susanto, S.Ak.",
+  "nickname": "Clarissa",
+  "birthOrder": {
+    "orderNumber": 2,
+    "label": "Putri Kedua"
+  },
+  "profilePhoto": {
+    "url": "data/asset-bride-groom/bride.jpeg",
+    "alt": "Foto Mempelai Wanita - Clarissa Angelica Susanto"
+  },
+  "parents": {
+    "introPhrase": "Putri kedua dari pasangan",
+    "father": {
+      "fullNameWithTitle": "Drs. Robert Susanto",
+      "isDeceased": true,
+      "deceasedPrefix": "Alm."
+    },
+    "mother": {
+      "fullNameWithTitle": "Linda Kusuma, S.Pd.",
+      "isDeceased": false,
+      "deceasedPrefix": ""
+    }
+  }
+}

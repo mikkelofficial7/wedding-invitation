@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c332b">
+  <title>Wedding Invitation</title>
+  <meta name="description" content="Undangan pernikahan digital">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8D%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+  <div class="cover" id="cover">
+    <div class="cover__content">
+      <p class="cover__eyebrow">The Wedding Of</p>
+      <h1 class="cover__names" id="coverNames">Mempelai Pria<span class="amp">&amp;</span>Mempelai Wanita</h1>
+      <p class="cover__date" id="coverDate">Memuat tanggal...</p>
+      <div class="cover__guest">
+        <p>Kepada Bapak / Ibu / Saudara</p>
+        <strong id="guestName">Tamu Undangan</strong>
+      </div>
+      <button type="button" class="btn btn--light" id="openInvitation" disabled>Menyiapkan Undangan...</button>
+    </div>
+  </div>
+
+  <audio id="audio" preload="none"></audio>
+
+  <button type="button" class="music-toggle" id="musicToggle" aria-label="Putar musik" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13"/>
+      <circle cx="6" cy="18" r="3"/>
+      <circle cx="18" cy="16" r="3"/>
+    </svg>
+  </button>
+
+  <nav class="dock" id="dock" aria-label="Navigasi undangan" hidden>
+    <a class="dock__link" href="#home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>
+      <span>Beranda</span>
+    </a>
+    <a class="dock__link" href="#couple">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 5.6a5.4 5.4 0 0 0-7.7 0L12 6.7l-1.1-1.1a5.4 5.4 0 1 0-7.7 7.7l8.8 8.8 8.8-8.8a5.4 5.4 0 0 0 0-7.7Z"/></svg>
+      <span>Mempelai</span>
+    </a>
+    <a class="dock__link" href="#events">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg>
+      <span>Acara</span>
+    </a>
+    <a class="dock__link" href="#story">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+      <span>Cerita</span>
+    </a>
+    <a class="dock__link" href="#gallery">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+      <span>Galeri</span>
+    </a>
+    <a class="dock__link" href="#gift">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4ZM12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4Z"/></svg>
+      <span>Hadiah</span>
+    </a>
+    <a class="dock__link" href="#rsvp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <span>RSVP</span>
+    </a>
+  </nav>
+
+  <main id="main">
+    <section class="section hero" id="home" aria-label="Beranda">
+      <div class="hero__inner">
+        <p class="eyebrow reveal">We Are Getting Married</p>
+        <h1 class="hero__names reveal" id="heroNames">Mempelai Pria<span class="amp">&amp;</span>Mempelai Wanita</h1>
+        <p class="hero__date reveal" id="heroDate"></p>
+        <p class="hero__hashtag reveal" id="heroHashtag" hidden></p>
+        <div class="countdown reveal" id="countdown" aria-label="Hitung mundur acara"></div>
+        <a class="hero__scroll reveal" href="#quote" aria-label="Gulir ke bawah">
+          <span>Scroll</span>
+          <i></i>
+        </a>
+      </div>
+    </section>
+
+    <section class="section section--tint quote" id="quote" aria-label="Kutipan pembuka">
+      <div class="wrap">
+        <div id="quoteContent"></div>
+      </div>
+    </section>
+
+    <section class="section" id="couple" aria-label="Mempelai">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Bride &amp; Groom</p>
+          <h2 class="section-title">Mempelai</h2>
+          <div class="ornament"><span></span></div>
+        </header>
+        <div class="couple__grid" id="coupleGrid"></div>
+        <p class="couple__hashtag" id="coupleHashtag" hidden></p>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="events" aria-label="Rangkaian acara">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Save The Date</p>
+          <h2 class="section-title">Rangkaian Acara</h2>
+          <div class="ornament"><span></span></div>
+          <p class="events__timezone" id="eventsTimezone"></p>
+        </header>
+        <div class="events__grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="story" aria-label="Kisah cinta">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Our Journey</p>
+          <h2 class="section-title">Kisah Cinta</h2>
+          <div class="ornament"><span></span></div>
+        </header>
+        <div class="timeline" id="storyTimeline"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="gallery" aria-label="Galeri foto">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Moments</p>
+          <h2 class="section-title">Galeri</h2>
+          <div class="ornament"><span></span></div>
+        </header>
+        <div class="gallery__grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="dresscode" aria-label="Dress code">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Dress Code</p>
+          <h2 class="section-title">Tema Busana</h2>
+          <div class="ornament"><span></span></div>
+        </header>
+        <div class="dresscode" id="dressCodeContent"></div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="gift" aria-label="Hadiah pernikahan">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">Wedding Gift</p>
+          <h2 class="section-title">Kirim Hadiah</h2>
+          <div class="ornament"><span></span></div>
+          <p class="section-sub">Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih untuk kami.</p>
+        </header>
+        <div class="gift__grid" id="giftContent"></div>
+      </div>
+    </section>
+
+    <section class="section" id="rsvp" aria-label="Konfirmasi kehadiran dan ucapan">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="eyebrow">RSVP</p>
+          <h2 class="section-title">Konfirmasi &amp; Ucapan</h2>
+          <div class="ornament"><span></span></div>
+        </header>
+        <div class="rsvp__grid">
+          <div id="rsvpFormWrap" class="reveal"></div>
+          <div class="wishes reveal">
+            <div class="wishes__head">
+              <h3 class="wishes__title">Ucapan &amp; Doa</h3>
+              <span class="wishes__count" id="wishesSummary">0 Hadir</span>
+            </div>
+            <div class="wishes__list" id="wishesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__names" id="footerNames"></p>
+    <p class="footer__text">Merupakan suatu kebahagiaan dan kehormatan bagi kami apabila Bapak / Ibu / Saudara berkenan hadir dan memberikan doa restu.</p>
+    <p class="footer__hashtag" id="footerHashtag" hidden></p>
+    <p class="footer__credit">Made with love</p>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Galeri foto" aria-hidden="true">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Tutup">&times;</button>
+    <button type="button" class="lightbox__nav prev" id="lightboxPrev" aria-label="Foto sebelumnya">&#8249;</button>
+    <figure class="lightbox__figure">
+      <img class="lightbox__img" id="lightboxImg" src="" alt="">
+      <figcaption class="lightbox__caption" id="lightboxCaption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox__nav next" id="lightboxNext" aria-label="Foto berikutnya">&#8250;</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <p style="position:fixed;inset:auto 16px 16px;background:#7a4438;color:#fff;padding:12px 16px;border-radius:10px;z-index:999;font-family:sans-serif;text-align:center;">Aktifkan JavaScript untuk membuka undangan ini.</p>
+  </noscript>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
