@@ -611,7 +611,7 @@ function renderGift() {
       <article class="gift-address reveal">
         <h3>Kirim Hadiah Fisik</h3>
         ${recipient ? `<p class="gift-address__name">${esc(recipient)}</p>` : ''}
-        ${phone ? `<p>${esc(phone)}</p>` : ''}
+        ${phone ? `<p class="gift-address__phone">${esc(phone)}</p>` : ''}
         ${address ? `<p>${esc(address)}</p>` : ''}
         ${copyValue ? `<button class="copy-btn" type="button" data-copy="${esc(copyValue)}">Salin Alamat</button>` : ''}
       </article>`;
