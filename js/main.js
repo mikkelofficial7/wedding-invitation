@@ -4,7 +4,7 @@ const DATA_URLS = {
   both: 'data/both.json',
   bride: 'data/bride.json',
   groom: 'data/grooms.json',
-  wish: 'data/wish.json',
+  wish: '/api/wishes',
   theme: 'data/theme.json'
 };
 
@@ -738,7 +738,7 @@ function renderRsvp() {
       toast('Terima kasih atas ucapan dan doanya.');
     } catch (error) {
       const text = error instanceof TypeError
-        ? 'Gagal menyimpan ucapan. Pastikan server.py berjalan.'
+        ? 'Gagal menyimpan ucapan. Periksa koneksi internet Anda.'
         : error.message;
       toast(text, true);
     } finally {

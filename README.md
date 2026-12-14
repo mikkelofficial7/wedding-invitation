@@ -87,6 +87,23 @@ https://your-invitation-domain.com/?to=Budi+Santoso
 
 ---
 
+## ☁️ Static Deployment (Netlify)
+
+This project is a static site (HTML/CSS/JS/JSON) and deploys directly to Netlify with no build step. The only backend dependency — RSVP wish submissions — runs as a Netlify Function backed by Upstash Redis, so no server process (like `server.py`) is needed in production.
+
+1. **Create an Upstash Redis database** at [upstash.com](https://upstash.com) (free tier is enough) and copy its REST URL and REST token.
+2. **Connect the repo to Netlify** (New site from Git). Netlify reads `netlify.toml`, which:
+   * publishes the project root as-is (no build command needed), and
+   * deploys `netlify/functions/wishes.js` as a function, redirecting `/api/wishes` to it.
+3. **Set environment variables** in Netlify (Site settings → Environment variables):
+   * `UPSTASH_REDIS_REST_URL`
+   * `UPSTASH_REDIS_REST_TOKEN`
+4. **Deploy.** The RSVP form will POST to `/api/wishes`, which appends each wish to a Redis list (`wedding:wishes`) and returns it; the page also GETs `/api/wishes` on load to render all wishes submitted by any guest.
+
+`server.py` remains available for local development only (`python3 server.py`), using the local `data/wish.json` file as storage — it is not used in the Netlify deployment.
+
+---
+
 ## 🚀 Integration Notes
 
 1. **Map Links & Coordinates:** Each session in `events.sessions` includes both a direct `googleMapsUrl` for external navigation and raw `coordinates` (`latitude`, `longitude`) for embedded map widgets (Leaflet, Google Maps JS API, or Mapbox).
