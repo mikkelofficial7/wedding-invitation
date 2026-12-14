@@ -2,7 +2,7 @@
   "couple": {
     "hashtag": "#KevinClarissaForeverAsOne"
   },
-  "dressCodeId": 2,
+  "themeCodeId": 2,
   "musicBackgroundId": 1,
   "guestParameter": {
     "queryParamKey": "to",
@@ -114,6 +114,9 @@
       "recipientName": "Kevin Jonathan Tanuwijaya & Clarissa Angelica Susanto",
       "phoneNumber": "081234567890",
       "fullAddress": "Jl. Melati Indah No. 12, Setiabudi, Jakarta Selatan, DKI Jakarta 12910"
+    },
+    "dressCodeSection": {
+      "show": false
     }
   },
   "media": {

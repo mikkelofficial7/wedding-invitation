@@ -543,16 +543,22 @@ function applyDressCodeTheme(palette) {
 
 function renderDressCode() {
   const section = $('#dresscode');
-  const dressCodeId = Number(state.data.dressCodeId) || 2;
-  const dressCodeList = Array.isArray(state.theme?.dressCode) ? state.theme.dressCode : [];
+  const dressCodeId = Number(state.data.themeCodeId) || 2;
+  const dressCodeList = Array.isArray(state.theme?.themeCode) ? state.theme.themeCode : [];
   const dressCode = dressCodeList.find((item) => Number(item?.id) === dressCodeId) || {};
-  const theme = validText(dressCode.theme, '');
-  const description = validText(dressCode.description, '');
   const palette = (Array.isArray(dressCode.colorPalette) ? dressCode.colorPalette : [])
     .map((color) => String(color).trim())
     .filter((color) => /^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color));
 
   applyDressCodeTheme(palette);
+
+  if (!state.data.dressCodeSection?.show) {
+    section.hidden = true;
+    return;
+  }
+
+  const theme = validText(dressCode.theme, '');
+  const description = validText(dressCode.description, '');
 
   if (!theme && !description && !palette.length) {
     section.hidden = true;
