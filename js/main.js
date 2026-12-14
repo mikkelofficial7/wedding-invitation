@@ -534,6 +534,8 @@ function applyDressCodeTheme(palette) {
   root.style.setProperty('--line', `rgba(${inkRgb.r}, ${inkRgb.g}, ${inkRgb.b}, 0.14)`);
   root.style.setProperty('--cover-glow-1', `rgba(${sageRgb.r}, ${sageRgb.g}, ${sageRgb.b}, 0.5)`);
   root.style.setProperty('--cover-glow-2', `rgba(${sandRgb.r}, ${sandRgb.g}, ${sandRgb.b}, 0.38)`);
+  root.style.setProperty('--footer-glow-1', `rgba(${sageRgb.r}, ${sageRgb.g}, ${sageRgb.b}, 0.35)`);
+  root.style.setProperty('--footer-glow-2', `rgba(${sandRgb.r}, ${sandRgb.g}, ${sandRgb.b}, 0.25)`);
   root.style.setProperty('--cover-dark-1', coverDark1);
   root.style.setProperty('--cover-dark-2', coverDark2);
   root.style.setProperty('--cover-dark-3', coverDark3);
