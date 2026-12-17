@@ -846,7 +846,7 @@ function renderWishes() {
     return;
   }
 
-  list.innerHTML = state.wishes.map((wish) => `
+  list.innerHTML = state.wishes.slice(0, 8).map((wish) => `
     <article class="wish">
       <span class="wish__avatar" aria-hidden="true">${esc(wishInitials(wish.name))}</span>
       <div class="wish__body">
