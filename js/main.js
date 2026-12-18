@@ -9,8 +9,6 @@ const DATA_URLS = {
   music: 'data/music.json'
 };
 
-const TZ = 'Asia/Jakarta';
-
 const state = {
   data: null,
   bride: null,

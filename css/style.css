@@ -1409,7 +1409,11 @@ p {
   color: var(--ink-soft);
 }
 
-.wishes-page__back {
+.wishes-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
   margin-top: 20px;
 }
 

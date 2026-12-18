@@ -54,6 +54,50 @@ function renderAllWishes(wishes) {
   list.innerHTML = wishes.map(wishCardMarkup).join('');
 }
 
+function csvCell(value) {
+  const text = String(value ?? '');
+  // Quote always; escape embedded quotes by doubling them (RFC 4180).
+  return `"${text.replace(/"/g, '""')}"`;
+}
+
+function buildCsv(wishes) {
+  const headers = ['No', 'Nama', 'Kehadiran', 'Jumlah Tamu', 'Ucapan', 'Tanggal'];
+  const rows = wishes.map((wish, index) => [
+    index + 1,
+    wish.name,
+    wish.attendance,
+    wish.guests,
+    wish.message,
+    formatWishDate(wish.createdAt)
+  ]);
+  return [headers, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
+}
+
+function downloadCsv(wishes, coupleLabel) {
+  // Prepend a UTF-8 BOM so Excel opens the file with correct encoding.
+  const csv = `﻿${buildCsv(wishes)}`;
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const slug = String(coupleLabel || 'wedding').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'wedding';
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `ucapan-${slug}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function setupExport(wishes, coupleLabel) {
+  const button = byId('wishesExport');
+  if (!button) return;
+  if (!wishes.length) {
+    button.disabled = true;
+    return;
+  }
+  button.addEventListener('click', () => downloadCsv(wishes, coupleLabel));
+}
+
 function syncBackLink() {
   const back = byId('wishesBack');
   if (!back) return;
@@ -79,8 +123,10 @@ async function init() {
     const coupleLabel = `${groomName} & ${brideName}`;
     document.title = `Ucapan & Doa | ${coupleLabel}`;
 
+    const wishes = parseWishes(wishData);
     renderFooter(coupleLabel, getHashtag(both));
-    renderAllWishes(parseWishes(wishData));
+    renderAllWishes(wishes);
+    setupExport(wishes, coupleLabel);
   } catch (error) {
     const list = byId('wishesAllList');
     if (list) {

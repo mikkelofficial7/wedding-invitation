@@ -1,5 +1,7 @@
 'use strict';
 
+const TZ = 'Asia/Jakarta';
+
 /*
  * Helpers shared between the main invitation (main.js) and the standalone
  * "Ucapan & Doa" detail page (wishes-detail.js). Keep these functions pure
@@ -173,7 +175,17 @@ function parseWishDate(value) {
 function formatWishDate(value) {
   const date = parseWishDate(value);
   if (!date) return '';
-  return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+  const datePart = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(date);
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+    timeZone: TZ
+  }).formatToParts(date);
+  const lookup = (type) => parts.find((part) => part.type === type)?.value ?? '00';
+  const timePart = `${lookup('hour')}:${lookup('minute')}:${lookup('second')}`;
+  return `${datePart}, ${timePart}`;
 }
 
 function wishCardMarkup(wish) {
