@@ -1376,6 +1376,60 @@ p {
   color: var(--ink-soft);
 }
 
+.wishes__more {
+  display: flex;
+  justify-content: center;
+}
+
+.wishes__more:not(:empty) {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.wishes__more-btn {
+  min-width: 220px;
+}
+
+/* Standalone "Ucapan & Doa" detail page (wishes.html) */
+.wishes-page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+.wrap--narrow {
+  max-width: 720px;
+}
+
+.wishes-page__subtitle {
+  margin-top: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wishes-page__back {
+  margin-top: 20px;
+}
+
+.wishes-page__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.wishes-page__list .wish {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.wishes-page__list .wish:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
 .footer {
   position: relative;
   padding: 78px 20px 128px;

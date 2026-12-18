@@ -139,7 +139,8 @@
     ]
   },
   "guestWishes": {
-    "enabled": false
+    "enabled": false,
+    "showDetailPage": true
   },
   "rsvpAndWishes": {
     "rsvp": {
