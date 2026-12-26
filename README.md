@@ -1,5 +1,7 @@
 # Digital Wedding Invitation Data & Assets
 
+Served in [digi-wedding-invite.netlify.app](hdigi-wedding-invite.netlify.app)
+
 A structured JSON dataset and visual asset package for a digital wedding invitation, featuring customizable bride/groom profiles, multi-session event schedules, 10 curated dress code palettes, digital gift registries, and dynamic guest URL parameters.
 
 ---
